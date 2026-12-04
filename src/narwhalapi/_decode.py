@@ -3,7 +3,7 @@
 import json
 import re
 from decimal import Decimal
-from typing import cast
+from typing import TypeAlias, cast
 
 
 def read_object(value: object) -> dict[str, object]:
@@ -65,3 +65,20 @@ def read_cursor(value: object) -> str:
     if not cursor:
         raise ValueError("next_cursor must not be empty")
     return cursor
+
+
+# JSON values: Narwhal only.
+JsonValue: TypeAlias = (
+    "None | bool | int | str | Decimal | list[JsonValue] | dict[str, JsonValue]"
+)
+
+
+def read_json_value(value: object) -> JsonValue:
+    """A field the contract leaves open, returned as the JSON it arrived as."""
+    if value is None or isinstance(value, (bool, int, str, Decimal)):
+        return value
+    if isinstance(value, list):
+        return [read_json_value(item) for item in value]
+    if isinstance(value, dict):
+        return {read_str(key): read_json_value(item) for key, item in value.items()}
+    raise TypeError("expected a JSON value")

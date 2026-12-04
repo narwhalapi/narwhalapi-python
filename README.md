@@ -1,7 +1,7 @@
 # Narwhal API for Python
 
 Typed synchronous and asynchronous clients for economics (including the equity risk premium), foreign exchange, calendars,
-stocks, funds, crypto, company calendars, company filings and financials, physical palm oil, physical commodity reference prices, spot gold and silver, prediction markets, FX and commodity bar history, and webhook delivery. Python 3.10 or newer. Install with `pip install narwhalapi`.
+stocks, funds, company calendars, company financials, trade, sanctions screening, futures trader positions, physical palm oil, physical commodity reference prices, spot gold and silver, prediction markets, FX and commodity bar history, and webhook delivery. Python 3.10 or newer. Install with `pip install narwhalapi`.
 
 Set `NARWHAL_API_KEY` in the environment. Keep keys on the server. The default base URL is
 `https://api.narwhalapi.com`; override it with `NARWHAL_BASE_URL` or `base_url=`.
@@ -49,9 +49,9 @@ Context managers close connections; explicit `close()` and `await aclose()` also
 
 ## Operations and types
 
-Namespaces are `economics`, `fx`, `calendars`, `commodities`, `equities`, `funds`, `crypto`,
-`company_calendars`, `filings`, `predictions`, `events`, `webhooks`, and
-`calendar_subscriptions`. Operations not yet in the live API appear under `nw.unstable`;
+Namespaces are `economics`, `fx`, `calendars`, `commodities`, `equities`, `funds`,
+`company_calendars`, `filings`, `trade`, `sanctions`, `positions`, `predictions`, `events`,
+`webhooks`, `calendar_subscriptions`, and `agent_signup`. Operations not yet in the live API appear under `nw.unstable`;
 there are none today.
 Models and known string constants are available through `narwhalapi.models`,
 for example `from narwhalapi.models import Cpi`.
