@@ -1,5 +1,5 @@
-# Generated from spec/live/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
-# Generated from spec/next/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
+# Generated from spec/live/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
+# Generated from spec/next/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -458,6 +458,32 @@ class DividendsCalendarEntryType:
     SPECIAL: Literal["special"] = "special"
 
 
+class EarningsEmployees:
+    """Known values; response fields also accept future strings."""
+
+    ALL: Literal["all"] = "all"
+    HOURLY_PAID: Literal["hourly_paid"] = "hourly_paid"
+    PRODUCTION_AND_NONSUPERVISORY: Literal["production_and_nonsupervisory"] = (
+        "production_and_nonsupervisory"
+    )
+
+
+class EarningsPeriodBasis:
+    """Known values; response fields also accept future strings."""
+
+    HOURLY: Literal["hourly"] = "hourly"
+    MONTHLY: Literal["monthly"] = "monthly"
+    WEEKLY: Literal["weekly"] = "weekly"
+
+
+class EarningsSector:
+    """Known values; response fields also accept future strings."""
+
+    MANUFACTURING: Literal["manufacturing"] = "manufacturing"
+    PRIVATE: Literal["private"] = "private"
+    TOTAL_ECONOMY: Literal["total_economy"] = "total_economy"
+
+
 class EarningsSeriesDefinitionAggregation:
     """Known values; response fields also accept future strings."""
 
@@ -653,6 +679,15 @@ class EffectiveRateType:
 
     NOMINAL: Literal["nominal"] = "nominal"
     REAL: Literal["real"] = "real"
+
+
+class EmploymentCalculatedItem:
+    """Known values; response fields also accept future strings."""
+
+    EMPLOYMENT_CHANGE: Literal["employment_change"] = "employment_change"
+    EMPLOYMENT_YEAR_OVER_YEAR: Literal["employment_year_over_year"] = (
+        "employment_year_over_year"
+    )
 
 
 class EmploymentDefinitionEmploymentBasis:
@@ -2061,6 +2096,13 @@ class YieldCurveType:
     ZERO_COUPON: Literal["zero_coupon"] = "zero_coupon"
 
 
+class YouthUnemploymentCalculatedItem:
+    """Known values; response fields also accept future strings."""
+
+    CHANGE_ON_PERIOD: Literal["change_on_period"] = "change_on_period"
+    CHANGE_ON_YEAR: Literal["change_on_year"] = "change_on_year"
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AgencyRating:
     outlook: str | None = None
@@ -3234,6 +3276,22 @@ class DividendsCalendarEntry:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Earnings:
+    calculated: list[str] | None = None
+    currency: str | None = None
+    employees: str
+    index_base: str | None = None
+    month_over_month: Decimal | None = None
+    period_basis: str
+    quarter_over_quarter: Decimal | None = None
+    seasonally_adjusted: bool
+    sector: str
+    unit: str
+    value: Decimal
+    year_over_year: Decimal | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class EarningsCalendar:
     days_not_loaded: list[str] | None = None
     entries: list[EarningsCalendarEntry]
@@ -3448,12 +3506,61 @@ class EffectiveRatePoint:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Employment:
+    calculated: list[str] | None = None
+    country: str
+    employed_persons: Decimal | None = None
+    employment_change: Decimal | None = None
+    employment_rate: Decimal | None = None
+    employment_rate_age_band: str | None = None
+    employment_year_over_year: Decimal | None = None
+    full_time_employment: Decimal | None = None
+    nonfarm_payrolls: Payrolls | None = None
+    part_time_employment: Decimal | None = None
+    payrolls_survey: str | None = None
+    period: str
+    released_on: str | None = None
+    seasonally_adjusted: bool
+    source: SeriesSource | None = None
+    survey: str | None = None
+    unemployed_persons: Decimal | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class EmploymentDefinition:
     employment_basis: str
     population_scope: str
     seasonal_adjustment: str
     survey_basis: str
     time_basis: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EmploymentHistory:
+    country: str
+    employment_rate_age_band: str | None = None
+    next_cursor: str | None = None
+    observations: list[EmploymentObservation]
+    payrolls_survey: str | None = None
+    seasonally_adjusted: bool
+    source: SeriesSource | None = None
+    survey: str | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EmploymentObservation:
+    calculated: list[str] | None = None
+    employed_persons: Decimal | None = None
+    employment_change: Decimal | None = None
+    employment_rate: Decimal | None = None
+    employment_year_over_year: Decimal | None = None
+    full_time_employment: Decimal | None = None
+    nonfarm_payrolls: Payrolls | None = None
+    part_time_employment: Decimal | None = None
+    period: str
+    unemployed_persons: Decimal | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -5147,6 +5254,86 @@ class JapaneseEra:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class JobVacancies:
+    calculated: list[str] | None = None
+    country: str
+    month_over_month: Decimal | None = None
+    new_openings: Decimal | None = None
+    new_openings_not_seasonally_adjusted: Decimal | None = None
+    openings: Decimal | None = None
+    openings_not_seasonally_adjusted: Decimal | None = None
+    openings_per_applicant: Decimal | None = None
+    openings_per_applicant_not_seasonally_adjusted: Decimal | None = None
+    openings_rate: Decimal | None = None
+    openings_rate_not_seasonally_adjusted: Decimal | None = None
+    period: str
+    quarter_over_quarter: Decimal | None = None
+    released_on: str | None = None
+    seasonally_adjusted: bool
+    sector: str
+    source: SeriesSource | None = None
+    year_over_year: Decimal | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class JobVacanciesHistory:
+    country: str
+    next_cursor: str | None = None
+    observations: list[JobVacanciesObservation]
+    seasonally_adjusted: bool
+    sector: str
+    source: SeriesSource | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class JobVacanciesObservation:
+    calculated: list[str] | None = None
+    month_over_month: Decimal | None = None
+    new_openings: Decimal | None = None
+    new_openings_not_seasonally_adjusted: Decimal | None = None
+    openings: Decimal | None = None
+    openings_not_seasonally_adjusted: Decimal | None = None
+    openings_per_applicant: Decimal | None = None
+    openings_per_applicant_not_seasonally_adjusted: Decimal | None = None
+    openings_rate: Decimal | None = None
+    openings_rate_not_seasonally_adjusted: Decimal | None = None
+    period: str
+    quarter_over_quarter: Decimal | None = None
+    year_over_year: Decimal | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LabourCosts:
+    country: str
+    labour_cost_index: LabourIndex | None = None
+    labour_productivity: LabourIndex | None = None
+    period: str
+    released_on: str | None = None
+    source: SeriesSource | None = None
+    unit_labour_costs: LabourIndex | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LabourCostsHistory:
+    country: str
+    next_cursor: str | None = None
+    observations: list[LabourCostsObservation]
+    source: SeriesSource | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LabourCostsObservation:
+    labour_cost_index: LabourIndex | None = None
+    labour_productivity: LabourIndex | None = None
+    period: str
+    unit_labour_costs: LabourIndex | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class LabourForceParticipation:
     country: str
     period: str
@@ -5154,6 +5341,19 @@ class LabourForceParticipation:
     released_on: str
     source: SeriesSource | None = None
     meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LabourIndex:
+    annualized_change: Decimal | None = None
+    calculated: list[str] | None = None
+    index_base: str
+    month_over_month: Decimal | None = None
+    quarter_over_quarter: Decimal | None = None
+    seasonally_adjusted: bool
+    sector: str
+    value: Decimal
+    year_over_year: Decimal | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -5477,6 +5677,13 @@ class PalmoilSeriesDiscovery:
     next_cursor: str | None = None
     series: list[PalmoilSeries]
     meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Payrolls:
+    calculated: list[str] | None = None
+    change: Decimal | None = None
+    value: Decimal
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -7359,6 +7566,31 @@ class VenueMatch:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Wages:
+    country: str
+    earnings: list[Earnings]
+    period: str
+    released_on: str | None = None
+    source: SeriesSource | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class WagesHistory:
+    country: str
+    next_cursor: str | None = None
+    observations: list[WagesObservation]
+    source: SeriesSource | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class WagesObservation:
+    earnings: list[Earnings]
+    period: str
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class WebhookConfigurationHistory:
     config_version: int
     countries: list[str]
@@ -7511,6 +7743,41 @@ class YieldSpreads:
     n_3m10s_bp: Decimal | None = None
     n_5s30s_bp: Decimal | None = None
     inverted: bool | None = None
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class YouthUnemployment:
+    age_band: str
+    calculated: list[str] | None = None
+    change_on_period: Decimal | None = None
+    change_on_year: Decimal | None = None
+    country: str
+    period: str
+    released_on: str | None = None
+    seasonally_adjusted: bool
+    source: SeriesSource | None = None
+    value: Decimal
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class YouthUnemploymentHistory:
+    age_band: str
+    country: str
+    next_cursor: str | None = None
+    observations: list[YouthUnemploymentObservation]
+    seasonally_adjusted: bool
+    source: SeriesSource | None = None
+    meta: ResponseMeta = field(default_factory=ResponseMeta, compare=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class YouthUnemploymentObservation:
+    calculated: list[str] | None = None
+    change_on_period: Decimal | None = None
+    change_on_year: Decimal | None = None
+    period: str
+    value: Decimal
 
 
 @dataclass(frozen=True, slots=True)
@@ -9756,6 +10023,38 @@ def decode_DividendsCalendarEntry(
     )
 
 
+def decode_Earnings(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> Earnings:
+    data = read_object(value)
+    return Earnings(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        currency=read_str(data["currency"])
+        if data.get("currency") is not None
+        else None,
+        employees=read_str(data["employees"]),
+        index_base=read_str(data["index_base"])
+        if data.get("index_base") is not None
+        else None,
+        month_over_month=read_decimal(data["month_over_month"])
+        if data.get("month_over_month") is not None
+        else None,
+        period_basis=read_str(data["period_basis"]),
+        quarter_over_quarter=read_decimal(data["quarter_over_quarter"])
+        if data.get("quarter_over_quarter") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        sector=read_str(data["sector"]),
+        unit=read_str(data["unit"]),
+        value=read_decimal(data["value"]),
+        year_over_year=read_decimal(data["year_over_year"])
+        if data.get("year_over_year") is not None
+        else None,
+    )
+
+
 def decode_EarningsCalendar(
     value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
 ) -> EarningsCalendar:
@@ -10163,6 +10462,58 @@ def decode_EffectiveRatePoint(
     )
 
 
+def decode_Employment(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> Employment:
+    data = read_object(value)
+    return Employment(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        country=read_str(data["country"]),
+        employed_persons=read_decimal(data["employed_persons"])
+        if data.get("employed_persons") is not None
+        else None,
+        employment_change=read_decimal(data["employment_change"])
+        if data.get("employment_change") is not None
+        else None,
+        employment_rate=read_decimal(data["employment_rate"])
+        if data.get("employment_rate") is not None
+        else None,
+        employment_rate_age_band=read_str(data["employment_rate_age_band"])
+        if data.get("employment_rate_age_band") is not None
+        else None,
+        employment_year_over_year=read_decimal(data["employment_year_over_year"])
+        if data.get("employment_year_over_year") is not None
+        else None,
+        full_time_employment=read_decimal(data["full_time_employment"])
+        if data.get("full_time_employment") is not None
+        else None,
+        nonfarm_payrolls=decode_Payrolls(data["nonfarm_payrolls"])
+        if data.get("nonfarm_payrolls") is not None
+        else None,
+        part_time_employment=read_decimal(data["part_time_employment"])
+        if data.get("part_time_employment") is not None
+        else None,
+        payrolls_survey=read_str(data["payrolls_survey"])
+        if data.get("payrolls_survey") is not None
+        else None,
+        period=read_str(data["period"]),
+        released_on=read_str(data["released_on"])
+        if data.get("released_on") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        survey=read_str(data["survey"]) if data.get("survey") is not None else None,
+        unemployed_persons=read_decimal(data["unemployed_persons"])
+        if data.get("unemployed_persons") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
 def decode_EmploymentDefinition(
     value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
 ) -> EmploymentDefinition:
@@ -10173,6 +10524,70 @@ def decode_EmploymentDefinition(
         seasonal_adjustment=read_str(data["seasonal_adjustment"]),
         survey_basis=read_str(data["survey_basis"]),
         time_basis=read_str(data["time_basis"]),
+    )
+
+
+def decode_EmploymentHistory(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> EmploymentHistory:
+    data = read_object(value)
+    return EmploymentHistory(
+        country=read_str(data["country"]),
+        employment_rate_age_band=read_str(data["employment_rate_age_band"])
+        if data.get("employment_rate_age_band") is not None
+        else None,
+        next_cursor=read_cursor(data["next_cursor"])
+        if data.get("next_cursor") is not None
+        else None,
+        observations=[
+            decode_EmploymentObservation(item0)
+            for item0 in read_list(data["observations"])
+        ],
+        payrolls_survey=read_str(data["payrolls_survey"])
+        if data.get("payrolls_survey") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        survey=read_str(data["survey"]) if data.get("survey") is not None else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_EmploymentObservation(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> EmploymentObservation:
+    data = read_object(value)
+    return EmploymentObservation(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        employed_persons=read_decimal(data["employed_persons"])
+        if data.get("employed_persons") is not None
+        else None,
+        employment_change=read_decimal(data["employment_change"])
+        if data.get("employment_change") is not None
+        else None,
+        employment_rate=read_decimal(data["employment_rate"])
+        if data.get("employment_rate") is not None
+        else None,
+        employment_year_over_year=read_decimal(data["employment_year_over_year"])
+        if data.get("employment_year_over_year") is not None
+        else None,
+        full_time_employment=read_decimal(data["full_time_employment"])
+        if data.get("full_time_employment") is not None
+        else None,
+        nonfarm_payrolls=decode_Payrolls(data["nonfarm_payrolls"])
+        if data.get("nonfarm_payrolls") is not None
+        else None,
+        part_time_employment=read_decimal(data["part_time_employment"])
+        if data.get("part_time_employment") is not None
+        else None,
+        period=read_str(data["period"]),
+        unemployed_persons=read_decimal(data["unemployed_persons"])
+        if data.get("unemployed_persons") is not None
+        else None,
     )
 
 
@@ -13321,6 +13736,208 @@ def decode_JapaneseEra(
     )
 
 
+def decode_JobVacancies(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> JobVacancies:
+    data = read_object(value)
+    return JobVacancies(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        country=read_str(data["country"]),
+        month_over_month=read_decimal(data["month_over_month"])
+        if data.get("month_over_month") is not None
+        else None,
+        new_openings=read_decimal(data["new_openings"])
+        if data.get("new_openings") is not None
+        else None,
+        new_openings_not_seasonally_adjusted=read_decimal(
+            data["new_openings_not_seasonally_adjusted"]
+        )
+        if data.get("new_openings_not_seasonally_adjusted") is not None
+        else None,
+        openings=read_decimal(data["openings"])
+        if data.get("openings") is not None
+        else None,
+        openings_not_seasonally_adjusted=read_decimal(
+            data["openings_not_seasonally_adjusted"]
+        )
+        if data.get("openings_not_seasonally_adjusted") is not None
+        else None,
+        openings_per_applicant=read_decimal(data["openings_per_applicant"])
+        if data.get("openings_per_applicant") is not None
+        else None,
+        openings_per_applicant_not_seasonally_adjusted=read_decimal(
+            data["openings_per_applicant_not_seasonally_adjusted"]
+        )
+        if data.get("openings_per_applicant_not_seasonally_adjusted") is not None
+        else None,
+        openings_rate=read_decimal(data["openings_rate"])
+        if data.get("openings_rate") is not None
+        else None,
+        openings_rate_not_seasonally_adjusted=read_decimal(
+            data["openings_rate_not_seasonally_adjusted"]
+        )
+        if data.get("openings_rate_not_seasonally_adjusted") is not None
+        else None,
+        period=read_str(data["period"]),
+        quarter_over_quarter=read_decimal(data["quarter_over_quarter"])
+        if data.get("quarter_over_quarter") is not None
+        else None,
+        released_on=read_str(data["released_on"])
+        if data.get("released_on") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        sector=read_str(data["sector"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        year_over_year=read_decimal(data["year_over_year"])
+        if data.get("year_over_year") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_JobVacanciesHistory(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> JobVacanciesHistory:
+    data = read_object(value)
+    return JobVacanciesHistory(
+        country=read_str(data["country"]),
+        next_cursor=read_cursor(data["next_cursor"])
+        if data.get("next_cursor") is not None
+        else None,
+        observations=[
+            decode_JobVacanciesObservation(item0)
+            for item0 in read_list(data["observations"])
+        ],
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        sector=read_str(data["sector"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_JobVacanciesObservation(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> JobVacanciesObservation:
+    data = read_object(value)
+    return JobVacanciesObservation(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        month_over_month=read_decimal(data["month_over_month"])
+        if data.get("month_over_month") is not None
+        else None,
+        new_openings=read_decimal(data["new_openings"])
+        if data.get("new_openings") is not None
+        else None,
+        new_openings_not_seasonally_adjusted=read_decimal(
+            data["new_openings_not_seasonally_adjusted"]
+        )
+        if data.get("new_openings_not_seasonally_adjusted") is not None
+        else None,
+        openings=read_decimal(data["openings"])
+        if data.get("openings") is not None
+        else None,
+        openings_not_seasonally_adjusted=read_decimal(
+            data["openings_not_seasonally_adjusted"]
+        )
+        if data.get("openings_not_seasonally_adjusted") is not None
+        else None,
+        openings_per_applicant=read_decimal(data["openings_per_applicant"])
+        if data.get("openings_per_applicant") is not None
+        else None,
+        openings_per_applicant_not_seasonally_adjusted=read_decimal(
+            data["openings_per_applicant_not_seasonally_adjusted"]
+        )
+        if data.get("openings_per_applicant_not_seasonally_adjusted") is not None
+        else None,
+        openings_rate=read_decimal(data["openings_rate"])
+        if data.get("openings_rate") is not None
+        else None,
+        openings_rate_not_seasonally_adjusted=read_decimal(
+            data["openings_rate_not_seasonally_adjusted"]
+        )
+        if data.get("openings_rate_not_seasonally_adjusted") is not None
+        else None,
+        period=read_str(data["period"]),
+        quarter_over_quarter=read_decimal(data["quarter_over_quarter"])
+        if data.get("quarter_over_quarter") is not None
+        else None,
+        year_over_year=read_decimal(data["year_over_year"])
+        if data.get("year_over_year") is not None
+        else None,
+    )
+
+
+def decode_LabourCosts(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> LabourCosts:
+    data = read_object(value)
+    return LabourCosts(
+        country=read_str(data["country"]),
+        labour_cost_index=decode_LabourIndex(data["labour_cost_index"])
+        if data.get("labour_cost_index") is not None
+        else None,
+        labour_productivity=decode_LabourIndex(data["labour_productivity"])
+        if data.get("labour_productivity") is not None
+        else None,
+        period=read_str(data["period"]),
+        released_on=read_str(data["released_on"])
+        if data.get("released_on") is not None
+        else None,
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        unit_labour_costs=decode_LabourIndex(data["unit_labour_costs"])
+        if data.get("unit_labour_costs") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_LabourCostsHistory(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> LabourCostsHistory:
+    data = read_object(value)
+    return LabourCostsHistory(
+        country=read_str(data["country"]),
+        next_cursor=read_cursor(data["next_cursor"])
+        if data.get("next_cursor") is not None
+        else None,
+        observations=[
+            decode_LabourCostsObservation(item0)
+            for item0 in read_list(data["observations"])
+        ],
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_LabourCostsObservation(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> LabourCostsObservation:
+    data = read_object(value)
+    return LabourCostsObservation(
+        labour_cost_index=decode_LabourIndex(data["labour_cost_index"])
+        if data.get("labour_cost_index") is not None
+        else None,
+        labour_productivity=decode_LabourIndex(data["labour_productivity"])
+        if data.get("labour_productivity") is not None
+        else None,
+        period=read_str(data["period"]),
+        unit_labour_costs=decode_LabourIndex(data["unit_labour_costs"])
+        if data.get("unit_labour_costs") is not None
+        else None,
+    )
+
+
 def decode_LabourForceParticipation(
     value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
 ) -> LabourForceParticipation:
@@ -13334,6 +13951,33 @@ def decode_LabourForceParticipation(
         if data.get("source") is not None
         else None,
         meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_LabourIndex(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> LabourIndex:
+    data = read_object(value)
+    return LabourIndex(
+        annualized_change=read_decimal(data["annualized_change"])
+        if data.get("annualized_change") is not None
+        else None,
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        index_base=read_str(data["index_base"]),
+        month_over_month=read_decimal(data["month_over_month"])
+        if data.get("month_over_month") is not None
+        else None,
+        quarter_over_quarter=read_decimal(data["quarter_over_quarter"])
+        if data.get("quarter_over_quarter") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        sector=read_str(data["sector"]),
+        value=read_decimal(data["value"]),
+        year_over_year=read_decimal(data["year_over_year"])
+        if data.get("year_over_year") is not None
+        else None,
     )
 
 
@@ -13824,6 +14468,19 @@ def decode_PalmoilSeriesDiscovery(
         else None,
         series=[decode_PalmoilSeries(item0) for item0 in read_list(data["series"])],
         meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_Payrolls(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> Payrolls:
+    data = read_object(value)
+    return Payrolls(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        change=read_decimal(data["change"]) if data.get("change") is not None else None,
+        value=read_decimal(data["value"]),
     )
 
 
@@ -17212,6 +17869,53 @@ def decode_VenueMatch(
     )
 
 
+def decode_Wages(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> Wages:
+    data = read_object(value)
+    return Wages(
+        country=read_str(data["country"]),
+        earnings=[decode_Earnings(item0) for item0 in read_list(data["earnings"])],
+        period=read_str(data["period"]),
+        released_on=read_str(data["released_on"])
+        if data.get("released_on") is not None
+        else None,
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_WagesHistory(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> WagesHistory:
+    data = read_object(value)
+    return WagesHistory(
+        country=read_str(data["country"]),
+        next_cursor=read_cursor(data["next_cursor"])
+        if data.get("next_cursor") is not None
+        else None,
+        observations=[
+            decode_WagesObservation(item0) for item0 in read_list(data["observations"])
+        ],
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_WagesObservation(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> WagesObservation:
+    data = read_object(value)
+    return WagesObservation(
+        earnings=[decode_Earnings(item0) for item0 in read_list(data["earnings"])],
+        period=read_str(data["period"]),
+    )
+
+
 def decode_WebhookConfigurationHistory(
     value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
 ) -> WebhookConfigurationHistory:
@@ -17481,6 +18185,76 @@ def decode_YieldSpreads(
         inverted=read_bool(data["inverted"])
         if data.get("inverted") is not None
         else None,
+    )
+
+
+def decode_YouthUnemployment(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> YouthUnemployment:
+    data = read_object(value)
+    return YouthUnemployment(
+        age_band=read_str(data["age_band"]),
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        change_on_period=read_decimal(data["change_on_period"])
+        if data.get("change_on_period") is not None
+        else None,
+        change_on_year=read_decimal(data["change_on_year"])
+        if data.get("change_on_year") is not None
+        else None,
+        country=read_str(data["country"]),
+        period=read_str(data["period"]),
+        released_on=read_str(data["released_on"])
+        if data.get("released_on") is not None
+        else None,
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        value=read_decimal(data["value"]),
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_YouthUnemploymentHistory(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> YouthUnemploymentHistory:
+    data = read_object(value)
+    return YouthUnemploymentHistory(
+        age_band=read_str(data["age_band"]),
+        country=read_str(data["country"]),
+        next_cursor=read_cursor(data["next_cursor"])
+        if data.get("next_cursor") is not None
+        else None,
+        observations=[
+            decode_YouthUnemploymentObservation(item0)
+            for item0 in read_list(data["observations"])
+        ],
+        seasonally_adjusted=read_bool(data["seasonally_adjusted"]),
+        source=decode_SeriesSource(data["source"])
+        if data.get("source") is not None
+        else None,
+        meta=meta if meta is not None else ResponseMeta(),
+    )
+
+
+def decode_YouthUnemploymentObservation(
+    value: object, meta: ResponseMeta | None = None, raw_body: bytes = b""
+) -> YouthUnemploymentObservation:
+    data = read_object(value)
+    return YouthUnemploymentObservation(
+        calculated=[read_str(item0) for item0 in read_list(data["calculated"])]
+        if data.get("calculated") is not None
+        else None,
+        change_on_period=read_decimal(data["change_on_period"])
+        if data.get("change_on_period") is not None
+        else None,
+        change_on_year=read_decimal(data["change_on_year"])
+        if data.get("change_on_year") is not None
+        else None,
+        period=read_str(data["period"]),
+        value=read_decimal(data["value"]),
     )
 
 

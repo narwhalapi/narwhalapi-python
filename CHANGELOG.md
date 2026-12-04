@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0 — 2026-12-04
+
+New: 10 calls, for 212 in all. Nothing is removed or changed.
+
+### New
+
+- Employment: `economics.employment`, `economics.employment_history`.
+- Youth unemployment: `economics.youth_unemployment`, `economics.youth_unemployment_history`.
+- Wages: `economics.wages`, `economics.wages_history`.
+- Labour costs: `economics.labour_costs`, `economics.labour_costs_history`.
+- Job vacancies: `economics.job_vacancies`, `economics.job_vacancies_history`.
+
 ## 0.6.0 — 2026-12-04
 
 Breaking: the crypto, filing-list and holders calls are removed because the API removed

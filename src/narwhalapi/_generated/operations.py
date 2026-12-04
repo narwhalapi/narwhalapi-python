@@ -1,5 +1,5 @@
-# Generated from spec/live/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
-# Generated from spec/next/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
+# Generated from spec/live/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
+# Generated from spec/next/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
 from __future__ import annotations
 
 import builtins
@@ -19,7 +19,7 @@ from .._transport import (
 )
 from . import models
 
-LIVE_SPEC_SHA = "c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7"
+LIVE_SPEC_SHA = "d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf"
 
 
 class AgentSignup:
@@ -2706,6 +2706,104 @@ class Economics:
 
         return iterate(page, cursor)
 
+    def employment(self, country: str) -> models.Employment:
+        """Get Employment
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            Employment: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/employment", {"country": country}),
+            _query,
+            None,
+            models.decode_Employment,
+        )
+
+    def employment_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.EmploymentHistory:
+        """Get Employment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            EmploymentHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/employment/observations", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_EmploymentHistory,
+        )
+
+    def employment_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> Iterator[models.EmploymentObservation]:
+        """Get Employment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            Iterator[EmploymentObservation]: Items yielded lazily across pages.
+        """
+
+        def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.EmploymentObservation], str | None]:
+            result = self.employment_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate(page, cursor)
+
     def get_equity_risk_premium(
         self, country: str, *, date: str | None = None
     ) -> models.EquityRiskPremium:
@@ -4351,6 +4449,204 @@ class Economics:
 
         return iterate(page, cursor)
 
+    def job_vacancies(self, country: str) -> models.JobVacancies:
+        """Get Job Vacancies
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            JobVacancies: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/job-vacancies", {"country": country}),
+            _query,
+            None,
+            models.decode_JobVacancies,
+        )
+
+    def job_vacancies_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.JobVacanciesHistory:
+        """Get Job Vacancies History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            JobVacanciesHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/job-vacancies/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_JobVacanciesHistory,
+        )
+
+    def job_vacancies_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> Iterator[models.JobVacanciesObservation]:
+        """Get Job Vacancies History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            Iterator[JobVacanciesObservation]: Items yielded lazily across pages.
+        """
+
+        def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.JobVacanciesObservation], str | None]:
+            result = self.job_vacancies_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate(page, cursor)
+
+    def labour_costs(self, country: str) -> models.LabourCosts:
+        """Get Labour Costs
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            LabourCosts: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/labour-costs", {"country": country}),
+            _query,
+            None,
+            models.decode_LabourCosts,
+        )
+
+    def labour_costs_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.LabourCostsHistory:
+        """Get Labour Costs History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            LabourCostsHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/labour-costs/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_LabourCostsHistory,
+        )
+
+    def labour_costs_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> Iterator[models.LabourCostsObservation]:
+        """Get Labour Costs History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            Iterator[LabourCostsObservation]: Items yielded lazily across pages.
+        """
+
+        def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.LabourCostsObservation], str | None]:
+            result = self.labour_costs_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate(page, cursor)
+
     def labour_force_participation(
         self, country: str, *, period: str | None = None, version_id: str | None = None
     ) -> models.LabourForceParticipation:
@@ -5955,6 +6251,104 @@ class Economics:
 
         return iterate(page, cursor)
 
+    def wages(self, country: str) -> models.Wages:
+        """Get Wages
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            Wages: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/wages", {"country": country}),
+            _query,
+            None,
+            models.decode_Wages,
+        )
+
+    def wages_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.WagesHistory:
+        """Get Wages History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            WagesHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/wages/observations", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_WagesHistory,
+        )
+
+    def wages_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> Iterator[models.WagesObservation]:
+        """Get Wages History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            Iterator[WagesObservation]: Items yielded lazily across pages.
+        """
+
+        def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.WagesObservation], str | None]:
+            result = self.wages_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate(page, cursor)
+
     def yield_curve(
         self,
         country: str,
@@ -6121,6 +6515,107 @@ class Economics:
                 limit=limit,
                 maturity=maturity,
                 start=start,
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate(page, cursor)
+
+    def youth_unemployment(self, country: str) -> models.YouthUnemployment:
+        """Get Youth Unemployment
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            YouthUnemployment: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/youth-unemployment", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_YouthUnemployment,
+        )
+
+    def youth_unemployment_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.YouthUnemploymentHistory:
+        """Get Youth Unemployment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            YouthUnemploymentHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/youth-unemployment/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_YouthUnemploymentHistory,
+        )
+
+    def youth_unemployment_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> Iterator[models.YouthUnemploymentObservation]:
+        """Get Youth Unemployment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            Iterator[YouthUnemploymentObservation]: Items yielded lazily across pages.
+        """
+
+        def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.YouthUnemploymentObservation], str | None]:
+            result = self.youth_unemployment_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
             )
             return [item for item in result.observations], result.next_cursor
 
@@ -13807,6 +14302,104 @@ class AsyncEconomics:
 
         return iterate_async(page, cursor)
 
+    async def employment(self, country: str) -> models.Employment:
+        """Get Employment
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            Employment: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return await self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/employment", {"country": country}),
+            _query,
+            None,
+            models.decode_Employment,
+        )
+
+    async def employment_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.EmploymentHistory:
+        """Get Employment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            EmploymentHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/employment/observations", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_EmploymentHistory,
+        )
+
+    def employment_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> AsyncIterator[models.EmploymentObservation]:
+        """Get Employment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            AsyncIterator[EmploymentObservation]: Items yielded lazily across pages.
+        """
+
+        async def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.EmploymentObservation], str | None]:
+            result = await self.employment_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate_async(page, cursor)
+
     async def get_equity_risk_premium(
         self, country: str, *, date: str | None = None
     ) -> models.EquityRiskPremium:
@@ -15452,6 +16045,204 @@ class AsyncEconomics:
 
         return iterate_async(page, cursor)
 
+    async def job_vacancies(self, country: str) -> models.JobVacancies:
+        """Get Job Vacancies
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            JobVacancies: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return await self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/job-vacancies", {"country": country}),
+            _query,
+            None,
+            models.decode_JobVacancies,
+        )
+
+    async def job_vacancies_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.JobVacanciesHistory:
+        """Get Job Vacancies History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            JobVacanciesHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/job-vacancies/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_JobVacanciesHistory,
+        )
+
+    def job_vacancies_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> AsyncIterator[models.JobVacanciesObservation]:
+        """Get Job Vacancies History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            AsyncIterator[JobVacanciesObservation]: Items yielded lazily across pages.
+        """
+
+        async def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.JobVacanciesObservation], str | None]:
+            result = await self.job_vacancies_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate_async(page, cursor)
+
+    async def labour_costs(self, country: str) -> models.LabourCosts:
+        """Get Labour Costs
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            LabourCosts: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return await self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/labour-costs", {"country": country}),
+            _query,
+            None,
+            models.decode_LabourCosts,
+        )
+
+    async def labour_costs_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.LabourCostsHistory:
+        """Get Labour Costs History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            LabourCostsHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/labour-costs/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_LabourCostsHistory,
+        )
+
+    def labour_costs_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> AsyncIterator[models.LabourCostsObservation]:
+        """Get Labour Costs History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            AsyncIterator[LabourCostsObservation]: Items yielded lazily across pages.
+        """
+
+        async def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.LabourCostsObservation], str | None]:
+            result = await self.labour_costs_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate_async(page, cursor)
+
     async def labour_force_participation(
         self, country: str, *, period: str | None = None, version_id: str | None = None
     ) -> models.LabourForceParticipation:
@@ -17056,6 +17847,104 @@ class AsyncEconomics:
 
         return iterate_async(page, cursor)
 
+    async def wages(self, country: str) -> models.Wages:
+        """Get Wages
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            Wages: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return await self._transport.request(
+            "GET",
+            encode_path("/v1/economics/{country}/wages", {"country": country}),
+            _query,
+            None,
+            models.decode_Wages,
+        )
+
+    async def wages_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.WagesHistory:
+        """Get Wages History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            WagesHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/wages/observations", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_WagesHistory,
+        )
+
+    def wages_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> AsyncIterator[models.WagesObservation]:
+        """Get Wages History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            AsyncIterator[WagesObservation]: Items yielded lazily across pages.
+        """
+
+        async def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.WagesObservation], str | None]:
+            result = await self.wages_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate_async(page, cursor)
+
     async def yield_curve(
         self,
         country: str,
@@ -17222,6 +18111,107 @@ class AsyncEconomics:
                 limit=limit,
                 maturity=maturity,
                 start=start,
+            )
+            return [item for item in result.observations], result.next_cursor
+
+        return iterate_async(page, cursor)
+
+    async def youth_unemployment(self, country: str) -> models.YouthUnemployment:
+        """Get Youth Unemployment
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+
+        Returns:
+            YouthUnemployment: Decoded response with header metadata.
+        """
+        _query: Query = []
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/youth-unemployment", {"country": country}
+            ),
+            _query,
+            None,
+            models.decode_YouthUnemployment,
+        )
+
+    async def youth_unemployment_history(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> models.YouthUnemploymentHistory:
+        """Get Youth Unemployment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            YouthUnemploymentHistory: Decoded response with header metadata.
+        """
+        _query: Query = []
+        _query.extend(
+            encode_query("cursor", cursor, "single", required=False, decimal=False)
+        )
+        _query.extend(encode_query("end", end, "single", required=False, decimal=False))
+        _query.extend(
+            encode_query("limit", limit, "single", required=False, decimal=False)
+        )
+        _query.extend(
+            encode_query("start", start, "single", required=False, decimal=False)
+        )
+        return await self._transport.request(
+            "GET",
+            encode_path(
+                "/v1/economics/{country}/youth-unemployment/observations",
+                {"country": country},
+            ),
+            _query,
+            None,
+            models.decode_YouthUnemploymentHistory,
+        )
+
+    def youth_unemployment_history_iter(
+        self,
+        country: str,
+        *,
+        cursor: str | None = None,
+        end: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+    ) -> AsyncIterator[models.YouthUnemploymentObservation]:
+        """Get Youth Unemployment History
+
+        Stability: stable.
+
+        Args:
+            country: Required path parameter. ISO 3166 alpha-3 country code, for example DEU.
+            cursor: Optional query parameter.
+            end: Optional query parameter.
+            limit: Optional query parameter.
+            start: Optional query parameter.
+
+        Returns:
+            AsyncIterator[YouthUnemploymentObservation]: Items yielded lazily across pages.
+        """
+
+        async def page(
+            next_cursor: str | None,
+        ) -> tuple[builtins.list[models.YouthUnemploymentObservation], str | None]:
+            result = await self.youth_unemployment_history(
+                country=country, cursor=next_cursor, end=end, limit=limit, start=start
             )
             return [item for item in result.observations], result.next_cursor
 
